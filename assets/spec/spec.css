@@ -985,3 +985,24 @@ ul,ol{margin:0;padding:0;list-style:none}
 @keyframes hq-ping{0%{box-shadow:0 0 0 0 rgba(42,106,153,.5)}70%,100%{box-shadow:0 0 0 7px rgba(42,106,153,0)}}
 @media (max-width:1040px){.hero-quiz{right:var(--gut,16px);bottom:-36px;width:136px}.hero-quiz .hq-tag{right:calc(100% + 10px);top:40%;padding:7px 11px 8px;font-size:11.5px;gap:6px}.hero-quiz .hq-dot{width:6px;height:6px}}
 @media (prefers-reduced-motion:reduce){.hero-quiz{transition:none}.hero-quiz:hover{transform:none}.hq-bar i,.hq-pick,.hq-pick::before,.hq-tap,.hq-next,.hero-quiz .hq-dot{animation:none}.hq-bar i{width:50%}.hq-pick{border-color:var(--water-2);background:var(--water-tint);color:var(--water)}.hq-pick::before{border-color:var(--water-2);border-width:1.4cqw}.hq-next{background:var(--water);color:#fff}}
+
+/* Cliniko self-booking on /book/* (1 Dec 2026). The frame is ~1000px tall, so
+   the photo column sticks instead of stretching to the full height. */
+.bk--ck{align-items:start}
+.bk--ck .bk-media{position:sticky;top:0;height:100svh}
+.bk--ck .bk-body{justify-content:flex-start}
+.ck{margin-top:28px}
+.ck-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin-bottom:12px;border-radius:999px;background:var(--paper-3);box-shadow:inset 0 0 0 1px var(--line);width:max-content;max-width:100%}
+.ck-tabs button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}
+.ck-tabs button:hover{color:var(--ink)}
+.ck-tabs button[aria-selected=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(13,13,14,.12),inset 0 0 0 1px var(--line)}
+.ck-tabs button:focus-visible{outline:2px solid var(--water);outline-offset:2px}
+.ck-frame{background:#fff;border-radius:18px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ck-frame iframe{display:block;width:100%;height:1000px;border:0}
+.ck-alt{margin-top:22px;padding-top:18px;border-top:1px solid var(--line-2)}
+.ck-alt summary{cursor:pointer;font-size:15px;color:var(--ink-2);min-height:44px;display:flex;align-items:center}
+.ck-alt summary:hover{color:var(--ink)}
+.ck-alt[open] summary{margin-bottom:4px}
+.bk--ck .ck-alt .form{margin-top:12px}
+@media (max-width:1040px){.bk--ck .bk-media{position:relative;height:min(44svh,380px)}}
+@media (max-width:640px){.ck-tabs{width:100%}.ck-tabs button{flex:1;padding:0 10px}}

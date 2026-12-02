@@ -51,13 +51,17 @@
   <a class="btn btn-line" href="/"><svg aria-hidden="true"><use href="#i-arrow"/></svg> <span class="l">Back to the main website</span><span class="s">Back to main site</span></a>
 </header>
 <main id="main">
-  <section class="bk" id="book" aria-labelledby="bk-h">
+  <section class="bk bk--ck" id="book" aria-labelledby="bk-h">
     <div class="bk-media"><img src="/assets/spec/img/book-discovery.jpg" width="1200" height="1500" alt="Kohei Iguchi on a video call at his laptop" style="object-position:50% 25%"></div>
     <div class="bk-body">
       <h1 id="bk-h">Book your free discovery session.</h1>
-      <p class="lead">A <span class="nw">15-minute</span> video chat with me about your skin and how I work. Send your details and I’ll email you a time.</p>
+      <p class="lead">A <span class="nw">15-minute</span> video chat with me about your skin and how I work. Pick a time that suits you below.</p>
       <p class="bk-note">Free, 15 minutes, by video. No obligation.</p>
-      <form class="form" id="bookform" novalidate data-enquiry data-form="book_discovery" data-subject="Discovery session request" data-booking="Discovery session" data-thanks="Thanks, that’s come through. I’ll email you within one working day to find a time.">
+      <div class="ck">
+        <div class="ck-frame"><iframe id="cliniko-frame" title="Book online with Waterwell Clinic" src="https://waterwell.au5.cliniko.com/bookings?business_id=1965200877614542614&practitioner_id=1965200875903266065&appointment_type_id=1967845184985115749&embedded=true" data-form="cliniko_discovery" width="100%" height="1000" allow="payment"></iframe></div>
+      </div>
+      <details class="ck-alt"><summary>Can’t find a time that works? Send me a message instead</summary>
+        <form class="form" id="bookform" novalidate data-enquiry data-form="book_discovery" data-subject="Discovery session request" data-booking="Discovery session" data-thanks="Thanks, that’s come through. I’ll email you within one working day to find a time.">
         <div class="hp-field" aria-hidden="true"><label for="bk-xq7">Leave this blank</label><input id="bk-xq7" name="bf_xq7" type="text" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
         <input type="hidden" name="booking_type" value="Discovery session">
         <input type="hidden" id="bk-tz" name="timezone" value="">
@@ -68,6 +72,7 @@
         <p class="form-note bk-cred">Kohei Iguchi · Degree-qualified naturopath · BNatMed, BSc · 10+ years in practice</p>
         <p class="form-note">Prefer email? <a href="mailto:info@waterwellclinic.com">info@waterwellclinic.com</a></p>
       </form>
+      </details>
     </div>
   </section>
 </main>
@@ -98,6 +103,35 @@
     gtag('config', GA4_ID);
     if (/^AW-\d+$/.test(AW_ID)) gtag('config', AW_ID);
   }
+</script>
+<script>
+  // Cliniko online booking (Kohei, 18 Nov 2026). Resizes the frame and fires
+  // the lead conversion once, on Cliniko's own "confirmed" page message.
+  (function(){
+    var f = document.getElementById('cliniko-frame'); if (!f) return;
+    var fired = false;
+    addEventListener('message', function(e){
+      if (!/(^|\.)cliniko\.com$/.test((e.origin||'').replace(/^https:\/\//,''))) return;
+      if (typeof e.data !== 'string') return;
+      if (e.data.indexOf('cliniko-bookings-resize') > -1) {
+        var h = Number(e.data.split(':')[1]); if (h > 200) f.style.height = h + 'px';
+      }
+      if (e.data.indexOf('cliniko-bookings-page') > -1) f.scrollIntoView({block:'start'});
+      if (e.data === 'cliniko-bookings-page:confirmed' && !fired) {
+        fired = true;
+        if (typeof gtag === 'function') {
+          gtag('event','generate_lead',{form:f.dataset.form, method:'cliniko'});
+          gtag('event','conversion',{send_to:AW_LEAD, value:1.0, currency:'AUD'});
+        }
+      }
+    });
+    document.querySelectorAll('.ck-tabs [role=tab]').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.ck-tabs [role=tab]').forEach(function(x){ x.setAttribute('aria-selected', x === b); });
+        f.style.height = '1000px'; f.src = b.dataset.src; f.dataset.form = b.dataset.form;
+      });
+    });
+  })();
 </script>
 <script src="/assets/spec/spec.js" defer></script>
 </body>
